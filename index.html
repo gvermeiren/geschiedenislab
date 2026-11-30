@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reis door de oudheid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Figtree:wght@600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+:root{
+  --bg:#F5F4F0; --surface:#FFFFFF; --sunk:#EAE8E1; --ink:#1D2024; --muted:#5A6068; --line:#D8D5CC;
+  --accent:#2B4C7E; --accent-ink:#FFFFFF; --ok:#1B7F4B; --ok-bg:#DFF3E7; --nok:#B3261E; --nok-bg:#FBE3E0; --goud:#E8A91C; --goud-ink:#3A2700;
+  --f:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fd:"Figtree", "Segoe UI", system-ui, sans-serif; --fm:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r:16px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121417; --surface:#1B1E23; --sunk:#252930; --ink:#ECEEF1; --muted:#A2A9B3; --line:#31363E;
+  --accent:#8FB4EE; --accent-ink:#0B1626; --ok:#6AD49B; --ok-bg:#153324; --nok:#FF9A8C; --nok-bg:#3B1C1A; --goud:#F2BE45; --goud-ink:#2E2100; color-scheme:dark }}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 18px 64px}
+h1,h2,h3{font-family:var(--fd);line-height:1.15;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,6vw,46px);font-weight:700}
+h2{font-size:24px;font-weight:700;margin:40px 0 6px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+.sub{color:var(--muted);margin-bottom:16px}
+.klein{font-size:14.5px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.merk{display:flex;align-items:center;gap:10px;font:700 19px var(--fd);color:var(--ink);text-decoration:none}
+.merk i{display:flex;gap:3px}
+.merk i b{width:11px;height:22px;border-radius:6px;display:block}
+.toplink{font-size:15px;color:var(--muted)}
+.hero p{font-size:18px;color:var(--muted);max-width:60ch;margin-top:10px}
+.koppen{display:flex;margin:18px 0 6px}
+.koppen span{margin-left:-10px;border-radius:50%;box-shadow:0 0 0 3px var(--bg);display:flex}
+.koppen span:first-child{margin-left:0}
+.koppen svg{display:block;border-radius:50%}
+
+/* padkeuze */
+.kies{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px;padding:0;border:0}
+.kies legend{font:700 13px var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;padding:0}
+.kies button{font:700 16px var(--f);padding:11px 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:46px}
+.kies button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* cijfers */
+.cijfers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px}
+.cijfer{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.cijfer b{display:block;font:700 26px var(--fd);line-height:1.1}
+.cijfer span{font-size:13.5px;color:var(--muted)}
+
+/* labkaarten */
+.labs{display:grid;gap:16px;grid-template-columns:1fr;margin-top:14px}
+@media (min-width:880px){.labs{grid-template-columns:repeat(3,1fr)}}
+.lab{--la:var(--accent);background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--la);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.lab .kop{display:flex;align-items:center;gap:10px}
+.lab .kop .logo{color:var(--la);display:flex;flex:none}
+.lab .kop .logo svg{width:30px;height:30px}
+.lab .kop .tegen{margin-left:auto;flex:none;display:flex}
+.lab .kop .tegen svg{height:40px;width:auto}
+.lab .thema{color:var(--muted);font-size:15.5px;margin:-6px 0 0}
+.gids{display:flex;align-items:center;gap:10px;background:var(--sunk);border-radius:12px;padding:8px 10px;font-size:15px}
+.gids svg{width:40px;height:40px;flex:none;border-radius:50%;display:block}
+.gids b{display:block;line-height:1.2}
+.balk{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.balk i{display:block;height:100%;background:var(--la);border-radius:99px;min-width:0;transition:width .5s}
+.stand{display:flex;justify-content:space-between;font-size:14.5px;color:var(--muted);margin-top:-6px}
+.haltes{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;list-style:none;padding:0;margin:0}
+.haltes li{aspect-ratio:1;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12.5px var(--fm);color:var(--muted);position:relative;max-width:40px}
+.haltes li.bezig{border-color:var(--la);color:var(--ink)}
+.haltes li.af{background:var(--goud);border-color:var(--goud);color:var(--goud-ink)}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px var(--f);padding:13px 18px;border-radius:12px;border:0;background:var(--la,var(--accent));color:#fff;text-decoration:none;cursor:pointer;min-height:50px;margin-top:auto;text-align:center}
+.knop.stil{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.knop.klein2{min-height:42px;padding:8px 14px;font-size:15.5px;margin-top:0}
+@media (prefers-color-scheme: dark){.lab .knop{color:#fff;filter:brightness(1.15)}}
+.bewijs{display:flex;align-items:center;gap:8px;font-size:15px;background:var(--ok-bg);color:var(--ok);border-radius:10px;padding:8px 10px;font-weight:700}
+
+/* paspoort */
+.paspoort{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;overflow-x:auto}
+.paspoort table{border-collapse:collapse;width:100%;min-width:520px}
+.paspoort th{font:700 13px var(--f);text-align:left;color:var(--muted);padding:4px 6px;white-space:nowrap}
+.paspoort td{padding:5px 3px;text-align:center}
+.zegel{width:46px;height:46px;border-radius:50%;border:2px dashed var(--line);display:inline-grid;place-items:center;font:700 9.5px/1.05 var(--f);color:var(--muted);padding:3px;text-align:center;overflow:hidden;hyphens:manual}
+.zegel.af{border:0;background:var(--goud);color:var(--goud-ink);transform:rotate(-6deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+
+/* klas */
+.klas{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.velden{display:grid;gap:12px;grid-template-columns:1fr;margin:12px 0}
+@media (min-width:620px){.velden{grid-template-columns:1fr 1fr}}
+label{font-weight:700;font-size:15.5px;display:block}
+label small{font-weight:400;color:var(--muted);display:block}
+input[type=text],textarea{width:100%;font:400 17px var(--f);padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
+textarea{font:400 14px/1.4 var(--fm);min-height:110px;resize:vertical;word-break:break-all}
+.code{font:400 14px/1.45 var(--fm);background:var(--sunk);border-radius:10px;padding:12px;word-break:break-all;margin:12px 0;user-select:all}
+.rij{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.melding{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15.5px}
+.melding.ok{background:var(--ok-bg);color:var(--ok)} .melding.nok{background:var(--nok-bg);color:var(--nok)}
+.uitleg{display:grid;gap:10px;grid-template-columns:1fr;margin-top:10px;padding:0;list-style:none;counter-reset:st}
+@media (min-width:760px){.uitleg{grid-template-columns:repeat(3,1fr)}}
+.uitleg li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;counter-increment:st}
+.uitleg li::before{content:counter(st);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px var(--fm);margin-bottom:8px}
+.uitleg b{display:block}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+
+/* docent */
+.tabel{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.tabel table{border-collapse:collapse;width:100%;min-width:640px;font-size:15.5px}
+.tabel th,.tabel td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.tabel th{font:700 13px var(--f);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.tabel tr:last-child td{border-bottom:0}
+.mini{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mini .balk{width:74px;height:8px;flex:none}
+.mini .balk i{background:var(--la)}
+.stip{display:inline-flex;gap:2px;margin-left:2px}
+.stip i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.stip i.af{background:var(--goud)}
+.klascode{font:700 30px var(--fm);letter-spacing:.06em;background:var(--sunk);border-radius:12px;padding:10px 16px;display:inline-block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{font:700 15px var(--f);padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:42px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:6px 10px;border-radius:8px}
+.leeg{padding:22px;color:var(--muted);text-align:center}
+@media print{.geenprint{display:none!important} body{background:#fff} .tabel{border:0}}
+#klas{text-transform:uppercase}
+.tabel td:nth-child(2),.tabel td:nth-child(3){white-space:nowrap}
+
+/* ===== startpagina geschiedenislabs: tijdlijn ===== */
+.tl{margin:26px 0 8px;padding:18px 16px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.tl h2{margin:0 0 4px;font-size:20px}
+.tl-band{position:relative;margin:16px 0 4px}
+.tl-strook{position:relative;height:40px;margin:6px 0}
+.tl-strook a{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;border-radius:999px;background:var(--la);color:#fff;font:700 15px var(--fd);text-decoration:none;white-space:nowrap;min-width:44px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.tl-strook a:hover{filter:brightness(1.08)}
+@media (prefers-color-scheme: dark){.tl-strook a{filter:brightness(1.12)}}
+.tl-as{position:relative;height:30px;border-top:2px solid var(--line);margin-top:8px}
+.tl-as span{position:absolute;top:4px;transform:translateX(-50%);font-size:13px;color:var(--muted);white-space:nowrap}
+.tl-as span::before{content:"";position:absolute;left:50%;top:-10px;width:2px;height:7px;background:var(--line)}
+.tl-as span.chr{color:var(--ink);font-weight:700}
+@media (max-width:479px){.tl-as span.mid{display:none}}
+.tl-lijst{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.tl-lijst li{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;font-size:15.5px}
+.tl-lijst i{width:14px;height:14px;border-radius:50%;background:var(--la);margin-top:5px}
+.tl-lijst b{display:block}
+.tl-lijst span{color:var(--muted)}
+@media (min-width:760px){.tl-lijst{grid-template-columns:repeat(3,1fr)}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const HUB = {"naam": "Reis door de oudheid", "slogan": "Egypte, de Grieken en de Romeinen: speur mee met bronnen.", "intro": "Drie labs voor de eerste graad. In elk lab reis je met een gids langs 9 echte plaatsen, je leest bronnen zoals een historicus en je prikt de verhalen van Mythos door. Je voortgang verschijnt hier vanzelf.", "sleutel": "geschiedenis-hub-v1", "labs": [{"naam": "Kemetlab", "sleutel": "kemetlab-v1", "slogan": "Lees mee in het land van de farao’s.", "intro": "Een reis langs negen plaatsen aan de Nijl. Je leert hoe de Egyptenaren leefden, en hoe we dat vandaag nog weten. Elke les duurt 12 tot 15 minuten en verbetert zichzelf.", "logo": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M4 26L16 5l12 21z\" fill=\"currentColor\" opacity=\".14\"><\/path><path d=\"M4 26L16 5l12 21z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><\/path><path d=\"M10 16h12M7 21h18\" stroke=\"currentColor\" stroke-width=\"1.6\"><\/path><path d=\"M2 29h28\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><\/path><\/svg>", "tegenspeler": "<svg viewBox=\"0 0 100 120\" width=\"72\" height=\"86\" aria-hidden=\"true\">\n<path d=\"M24 52h52c3 0 4 3 3 6-3 14-6 34-10 52-1 5-4 7-9 7H40c-5 0-8-2-9-7-4-18-7-38-10-52-1-3 0-6 3-6z\" fill=\"#E9DCC0\" stroke=\"#4A3A24\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M27 66h46M29 78h42\" stroke=\"#2F5D9A\" stroke-width=\"3\"/><path d=\"M30 90h40\" stroke=\"#C9952E\" stroke-width=\"2.4\"/>\n<path d=\"M34 96v12M42 96v12M50 96v12M58 96v12M66 96v12\" stroke=\"#4A3A24\" stroke-width=\"1.4\" opacity=\".55\"/>\n<path d=\"M22 50c-2-12 2-22 10-28 10-8 26-8 36 0 8 6 12 16 10 28z\" fill=\"#2F5D9A\" stroke=\"#1E2A40\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M28 48c0-6 1-10 4-14M72 48c0-6-1-10-4-14M38 48V26M50 48V20M62 48V26\" stroke=\"#E8B53A\" stroke-width=\"2.6\" fill=\"none\"/>\n<path d=\"M32 46c0-14 7-24 18-24s18 10 18 24z\" fill=\"#D9A877\" stroke=\"#1E2A40\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n<ellipse cx=\"42\" cy=\"34\" rx=\"4.6\" ry=\"5\" fill=\"#FFF7EA\"/><ellipse cx=\"58\" cy=\"34.5\" rx=\"4.6\" ry=\"3.6\" fill=\"#FFF7EA\"/>\n<circle cx=\"43.4\" cy=\"35\" r=\"2.4\" fill=\"#1E2A40\"/><circle cx=\"59.4\" cy=\"35\" r=\"2.1\" fill=\"#1E2A40\"/>\n<path d=\"M36.5 28.5c3-1.4 7-1.3 9.5.3M53 29c3-1.8 7-1.8 10 0\" fill=\"none\" stroke=\"#1E2A40\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M42 42c4 3 11 3 16-1.5\" fill=\"none\" stroke=\"#1E2A40\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><path d=\"M56.5 39.5l3 2\" stroke=\"#1E2A40\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<\/svg>", "tegenNaam": "Mythos", "accent": "#23508C", "haltes": [{"naam": "Speuren in de tijd", "lessen": ["1.1", "1.2", "1.3"]}, {"naam": "Geschenk van de Nijl", "lessen": ["2.1", "2.2", "2.3"]}, {"naam": "Eén land, één farao", "lessen": ["3.1", "3.2", "3.3", "3.4"]}, {"naam": "Wie telt mee?", "lessen": ["4.1", "4.2", "4.3"]}, {"naam": "Piramides bouwen", "lessen": ["5.1", "5.2", "5.3"]}, {"naam": "Goden en hiernamaals", "lessen": ["6.1", "6.2", "6.3", "6.4"]}, {"naam": "Schrijven en weten", "lessen": ["7.1", "7.2", "7.3", "7.4"]}, {"naam": "Buren, handel, oorlog", "lessen": ["8.1", "8.2", "8.3"]}, {"naam": "Eindproef", "lessen": ["9.1", "9.2", "9.3"]}], "paden": {"jong": {"label": "Eerste graad", "gids": "Adam", "cert": "Egypte-diploma", "beloningen": [{"seal": "Tijd&shy;speurder", "titel": "Badge verdiend: Tijdspeurder"}, {"seal": "Nijl&shy;kenner", "titel": "Badge verdiend: Nijlkenner"}, {"seal": "Farao&shy;kenner", "titel": "Badge verdiend: Faraokenner"}, {"seal": "Dorps&shy;schrijver", "titel": "Badge verdiend: Dorpsschrijver"}, {"seal": "Piramide&shy;bouwer", "titel": "Badge verdiend: Piramidebouwer"}, {"seal": "Hart&shy;weger", "titel": "Badge verdiend: Hartweger"}, {"seal": "Letter&shy;speurder", "titel": "Badge verdiend: Letterspeurder"}, {"seal": "Gezant", "titel": "Badge verdiend: Gezant"}, {"seal": "Cartouche&shy;lezer", "titel": "Titel verdiend: Cartouchelezer"}], "portret": "<svg class=\"guide\" viewBox=\"0 0 100 100\" width=\"64\" height=\"64\"  aria-hidden=\"true\"><defs><clipPath id=\"g6c\"><circle cx=\"50\" cy=\"50\" r=\"50\"/><\/clipPath><linearGradient id=\"g6l\" x2=\"1\" y2=\"1\"><stop stop-color=\"white\" stop-opacity=\".36\"/><stop offset=\".5\" stop-color=\"white\" stop-opacity=\".02\"/><stop offset=\"1\" stop-color=\"black\" stop-opacity=\".17\"/><\/linearGradient><filter id=\"g6s\" x=\"-25%\" y=\"-25%\" width=\"150%\" height=\"160%\"><feDropShadow dx=\"1\" dy=\"1.5\" stdDeviation=\".8\" flood-opacity=\".2\"/><\/filter><\/defs><g clip-path=\"url(#g6c)\"><path fill=\"#CFE3F2\" d=\"M0 0h100v100H0z\"/><path fill=\"url(#g6l)\" opacity=\".35\" d=\"M0 0h100v100H0z\"/><g transform=\"rotate(0 50 74)\" filter=\"url(#g6s)\"><path d=\"M31 47 C30 33 39 25 50 25 C61 25 70 33 69 47 C66 44 63 41 61 39 L39 39 C37 41 34 44 31 47 Z\" fill=\"#2B1E17\"/><rect x=\"44\" y=\"58\" width=\"12\" height=\"18\" rx=\"5\" fill=\"#C99470\"/><path d=\"M44 61h12v6q-6 4-12 0Z\" fill=\"#302620\" opacity=\".16\"/><path d=\"M13 104C14 81 30 70 50 70C71 69 87 83 88 104Z\" fill=\"#2E7D6B\"/><path d=\"M13 104C14 81 30 70 50 70C71 69 87 83 88 104Z\" fill=\"url(#g6l)\"/><rect x=\"34\" y=\"72\" width=\"5\" height=\"30\" rx=\"2.5\" fill=\"#B5732A\"/><rect x=\"61\" y=\"72\" width=\"5\" height=\"30\" rx=\"2.5\" fill=\"#B5732A\"/><rect x=\"66\" y=\"82\" width=\"11\" height=\"14\" rx=\"1.5\" fill=\"#F2C35A\" stroke=\"#7A5418\" stroke-width=\"1\"/><path d=\"M68.5 86h6M68.5 89h6M68.5 92h4\" stroke=\"#7A5418\" stroke-width=\"1\"/><g fill=\"#C99470\"><circle cx=\"31.5\" cy=\"47\" r=\"4.2\"/><circle cx=\"68.5\" cy=\"47\" r=\"4.2\"/><\/g><path d=\"M31 44C31 31 39 26 50 26C61 26 69 32 69 44V48C69 59 61 66 50 66C39 66 31 58 31 48Z\" fill=\"#C99470\"/><path d=\"M31 44C31 31 39 26 50 26C61 26 69 32 69 44V48C69 59 61 66 50 66C39 66 31 58 31 48Z\" fill=\"url(#g6l)\"/><path d=\"M39 47q4-6 8 0M53 47q4-6 8 0\" fill=\"none\" stroke=\"#302620\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M39 39q4-3 8 0M53 39q4-3 8 0\" fill=\"none\" stroke=\"#302620\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><path d=\"M49 49l-1 4q2 1.5 4-.5\" fill=\"none\" stroke=\"#302620\" stroke-opacity=\".38\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M41 54Q50 58 59 54Q57 64 50 64Q43 64 41 54Z\" fill=\"#302620\"/><path d=\"M44 56q6 2 12 0l-1 3H45Z\" fill=\"#FFF3DE\"/><circle cx=\"33.5\" cy=\"41\" r=\"3.2\" fill=\"#2B1E17\"/><circle cx=\"66.5\" cy=\"41\" r=\"3.2\" fill=\"#2B1E17\"/><circle cx=\"35\" cy=\"36.5\" r=\"3.4\" fill=\"#2B1E17\"/><circle cx=\"65\" cy=\"36.5\" r=\"3.4\" fill=\"#2B1E17\"/><path d=\"M32 34 C32 21 41 17 50 17 C59 17 68 21 68 34 Z\" fill=\"#23508C\"/><path d=\"M50 17 V34\" stroke=\"#1A3D6E\" stroke-width=\"1.2\"/><circle cx=\"50\" cy=\"17.6\" r=\"1.8\" fill=\"#F2C35A\"/><path d=\"M31 34 H70 C79 34 84 36.5 84 38.5 C76 38.8 60 38 31 37 Z\" fill=\"#1A3D6E\"/><\/g><\/g><\/svg>", "kleur": "#23508C"}}, "url": "../kemetlab/", "thema": "Farao's, piramides en hiërogliefen. Kraak de code van een cartouche, zoals Champollion.", "paginas": {"jong": "index.html", "tiener": "index.html", "volw": "index.html"}}, {"naam": "Hellaslab", "sleutel": "hellaslab-v1", "slogan": "Speur mee in de oudheid.", "intro": "Een reis langs negen plaatsen in de Griekse wereld. Je leert hoe de Grieken leefden, en hoe we dat vandaag nog weten. Elke les duurt 5 tot 10 minuten en verbetert zichzelf.", "logo": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M11 4h10M12 4c0 3-1 4-3 6-2 3-3 6-3 9 0 5 4 9 10 9s10-4 10-9c0-3-1-6-3-9-2-2-3-3-3-6\" fill=\"currentColor\" opacity=\".14\"><\/path><path d=\"M11 4h10M12 4c0 3-1 4-3 6-2 3-3 6-3 9 0 5 4 9 10 9s10-4 10-9c0-3-1-6-3-9-2-2-3-3-3-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><\/path><path d=\"M7 17h18M8 21h16\" stroke=\"currentColor\" stroke-width=\"2\"><\/path><path d=\"M9.5 19l2-1.6 2 1.6 2-1.6 2 1.6 2-1.6 2 1.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><\/path><\/svg>", "tegenspeler": "<svg viewBox=\"0 0 100 120\" width=\"72\" height=\"86\" aria-hidden=\"true\">\n<path d=\"M37 8h26v6c0 4 3 7 3 10\" fill=\"none\" stroke=\"#3B2418\" stroke-width=\"3\"/>\n<path d=\"M30 30c-12 2-14 18-4 24\" fill=\"none\" stroke=\"#3B2418\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M70 30c12 2 14 18 4 24\" fill=\"none\" stroke=\"#3B2418\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path d=\"M38 8h24l-2 14c12 6 20 20 20 38 0 24-12 40-30 48-18-8-30-24-30-48 0-18 8-32 20-38z\" fill=\"#D2703F\" stroke=\"#3B2418\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M22 72c18 6 38 6 56 0v10c-18 6-38 6-56 0z\" fill=\"#2A1A12\"/>\n<path d=\"M27 92c15 5 31 5 46 0\" fill=\"none\" stroke=\"#2A1A12\" stroke-width=\"3\"/>\n<path d=\"M30 77l5-3 5 3 5-3 5 3 5-3 5 3 5-3 5 3\" fill=\"none\" stroke=\"#D2703F\" stroke-width=\"1.8\"/>\n<ellipse cx=\"40\" cy=\"46\" rx=\"6\" ry=\"6.5\" fill=\"#FFF7EA\"/><ellipse cx=\"60\" cy=\"46\" rx=\"6\" ry=\"4.5\" fill=\"#FFF7EA\"/>\n<circle cx=\"42\" cy=\"47\" r=\"3\" fill=\"#2A1A12\"/><circle cx=\"62\" cy=\"46.5\" r=\"2.6\" fill=\"#2A1A12\"/>\n<path d=\"M53 39.5c4-2 9-2 13 0\" fill=\"none\" stroke=\"#2A1A12\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M34 38.5c3-1.5 8-1.5 11 0.5\" fill=\"none\" stroke=\"#2A1A12\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<path d=\"M38 58c6 5 17 5 25-2\" fill=\"none\" stroke=\"#2A1A12\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M60 54.5l4 2.5\" stroke=\"#2A1A12\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<\/svg>", "tegenNaam": "Mythos", "accent": "#A8432A", "haltes": [{"naam": "Speuren in de tijd", "lessen": ["1.1", "1.2", "1.3", "1.4"]}, {"naam": "De polis", "lessen": ["2.1", "2.2", "2.3"]}, {"naam": "Wie telt mee?", "lessen": ["3.1", "3.2", "3.3", "3.4"]}, {"naam": "Macht en democratie", "lessen": ["4.1", "4.2", "4.3", "4.4"]}, {"naam": "Werken en handelen", "lessen": ["5.1", "5.2", "5.3"]}, {"naam": "Goden en spelen", "lessen": ["6.1", "6.2", "6.3"]}, {"naam": "Denken en schrijven", "lessen": ["7.1", "7.2", "7.3"]}, {"naam": "Oorlog en verandering", "lessen": ["8.1", "8.2", "8.3", "8.4"]}, {"naam": "Eindproef", "lessen": ["9.1", "9.2"]}], "paden": {"jong": {"label": "Eerste graad", "gids": "Daphne", "cert": "Hellas-diploma", "beloningen": [{"seal": "Tijd&shy;speurder", "titel": "Badge verdiend: Tijdspeurder"}, {"seal": "Polis&shy;kenner", "titel": "Badge verdiend: Poliskenner"}, {"seal": "Sparta&shy;kenner", "titel": "Badge verdiend: Spartakenner"}, {"seal": "Volks&shy;stemmer", "titel": "Badge verdiend: Volksstemmer"}, {"seal": "Zee&shy;handelaar", "titel": "Badge verdiend: Zeehandelaar"}, {"seal": "Olympi&shy;ër", "titel": "Badge verdiend: Olympiër"}, {"seal": "Letter&shy;bouwer", "titel": "Badge verdiend: Letterbouwer"}, {"seal": "Strateeg", "titel": "Badge verdiend: Strateeg"}, {"seal": "Orakel&shy;wijze", "titel": "Titel verdiend: Orakelwijze"}], "portret": "<svg class=\"guide\" viewBox=\"0 0 100 100\" width=\"64\" height=\"64\"  aria-hidden=\"true\"><defs><clipPath id=\"g6c\"><circle cx=\"50\" cy=\"50\" r=\"50\"/><\/clipPath><linearGradient id=\"g6l\" x2=\"1\" y2=\"1\"><stop stop-color=\"white\" stop-opacity=\".36\"/><stop offset=\".5\" stop-color=\"white\" stop-opacity=\".02\"/><stop offset=\"1\" stop-color=\"black\" stop-opacity=\".17\"/><\/linearGradient><filter id=\"g6s\" x=\"-25%\" y=\"-25%\" width=\"150%\" height=\"160%\"><feDropShadow dx=\"1\" dy=\"1.5\" stdDeviation=\".8\" flood-opacity=\".2\"/><\/filter><\/defs><g clip-path=\"url(#g6c)\"><path fill=\"#F6D9B0\" d=\"M0 0h100v100H0z\"/><path fill=\"url(#g6l)\" opacity=\".35\" d=\"M0 0h100v100H0z\"/><g transform=\"rotate(0 50 74)\" filter=\"url(#g6s)\"><path d=\"M30 46 C30 28 40 21 50 21 C60 21 70 28 70 46 L70 54 C67 52 65 49 64 46 L36 46 C35 49 33 52 30 54 Z\" fill=\"#4A2E1E\"/><path d=\"M65 37 C80 41 83 60 75 74 C73 63 70 54 63 47 Z\" fill=\"#4A2E1E\"/><rect x=\"44\" y=\"58\" width=\"12\" height=\"18\" rx=\"5\" fill=\"#E9B993\"/><path d=\"M44 61h12v6q-6 4-12 0Z\" fill=\"#302620\" opacity=\".16\"/><path d=\"M13 104C14 81 30 70 50 70C71 69 87 83 88 104Z\" fill=\"#2F6E8E\"/><path d=\"M13 104C14 81 30 70 50 70C71 69 87 83 88 104Z\" fill=\"url(#g6l)\"/><rect x=\"34\" y=\"72\" width=\"5\" height=\"30\" rx=\"2.5\" fill=\"#C9874A\"/><rect x=\"61\" y=\"72\" width=\"5\" height=\"30\" rx=\"2.5\" fill=\"#C9874A\"/><circle cx=\"72\" cy=\"88\" r=\"3.6\" fill=\"#F2B632\"/><g fill=\"#E9B993\"><circle cx=\"31.5\" cy=\"47\" r=\"4.2\"/><circle cx=\"68.5\" cy=\"47\" r=\"4.2\"/><\/g><path d=\"M31 44C31 31 39 26 50 26C61 26 69 32 69 44V48C69 59 61 66 50 66C39 66 31 58 31 48Z\" fill=\"#E9B993\"/><path d=\"M31 44C31 31 39 26 50 26C61 26 69 32 69 44V48C69 59 61 66 50 66C39 66 31 58 31 48Z\" fill=\"url(#g6l)\"/><path d=\"M39 47q4-6 8 0M53 47q4-6 8 0\" fill=\"none\" stroke=\"#302620\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M39 39q4-3 8 0M53 39q4-3 8 0\" fill=\"none\" stroke=\"#302620\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><path d=\"M49 49l-1 4q2 1.5 4-.5\" fill=\"none\" stroke=\"#302620\" stroke-opacity=\".38\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M41 54Q50 58 59 54Q57 64 50 64Q43 64 41 54Z\" fill=\"#302620\"/><path d=\"M44 56q6 2 12 0l-1 3H45Z\" fill=\"#FFF3DE\"/><path d=\"M32 42 C33 36 40 34.5 50 36.5 C59 34.5 66 36 68 42 C62 39 56 39 50 40 C44 39 37.5 39 32 42 Z\" fill=\"#4A2E1E\"/><path d=\"M35 33 C35 19 65 19 65 33 Z\" fill=\"#F2D27E\"/><path d=\"M35.6 29.2 H64.4 V33 H35.6 Z\" fill=\"#A8432A\"/><ellipse cx=\"50\" cy=\"33.5\" rx=\"31\" ry=\"5.2\" fill=\"#E9C46A\" stroke=\"#C9A24C\" stroke-width=\".8\"/><\/g><\/g><\/svg>", "kleur": "#A8432A"}}, "url": "../hellaslab/", "thema": "Stadstaten, democratie en de Olympische Spelen. Verzamel de scherven van een vaas.", "paginas": {"jong": "index.html", "tiener": "index.html", "volw": "index.html"}}, {"naam": "SPQR-lab", "sleutel": "spqrlab-v1", "slogan": "Reis mee door het Romeinse Rijk.", "intro": "Een reis langs negen plaatsen, van Rome tot Tongeren en Constantinopel. Je leert hoe de Romeinen leefden, en hoe we dat vandaag nog weten. Elke les duurt 12 tot 15 minuten en verbetert zichzelf.", "logo": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M5 27h22M7 27V13M12 27V13M20 27V13M25 27V13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><\/path><path d=\"M4 12h24L16 5z\" fill=\"currentColor\" opacity=\".18\"><\/path><path d=\"M4 12h24L16 5z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><\/path><\/svg>", "tegenspeler": "<svg viewBox=\"0 0 100 120\" width=\"72\" height=\"86\" aria-hidden=\"true\">\n<path d=\"M30 118h40l-4-10H34z\" fill=\"#CFC6B8\" stroke=\"#4A4339\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/>\n<path d=\"M18 108c2-16 14-26 32-26s30 10 32 26z\" fill=\"#EEE8DC\" stroke=\"#4A4339\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M28 100c6-6 14-8 22-8M56 96c8 0 15 4 20 10M34 108c4-6 10-8 16-8\" fill=\"none\" stroke=\"#B8AE9E\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M42 72h16v12c-5 3-11 3-16 0z\" fill=\"#E6DFD1\" stroke=\"#4A4339\" stroke-width=\"2.2\"/>\n<path d=\"M28 44c0-17 10-28 22-28s22 11 22 28c0 18-9 32-22 32S28 62 28 44z\" fill=\"#F2EDE3\" stroke=\"#4A4339\" stroke-width=\"2.5\"/>\n<path d=\"M27 40c-1-14 9-26 23-26 13 0 24 10 23 24-4-6-9-9-14-10-3 4-8 5-12 3-4 3-10 4-14 1-3 2-5 5-6 8z\" fill=\"#DDD5C6\" stroke=\"#4A4339\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n<path d=\"M33 22c3-2 6-2 8 0M45 18c3-2 7-2 9 0M58 21c3-1 6 0 8 2\" fill=\"none\" stroke=\"#B8AE9E\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n<ellipse cx=\"41\" cy=\"45\" rx=\"4.4\" ry=\"3.6\" fill=\"#FFFFFF\"/><ellipse cx=\"59\" cy=\"45\" rx=\"4.4\" ry=\"3\" fill=\"#FFFFFF\"/>\n<circle cx=\"42.4\" cy=\"45.6\" r=\"2.2\" fill=\"#3A332B\"/><circle cx=\"60.4\" cy=\"45.6\" r=\"2\" fill=\"#3A332B\"/>\n<path d=\"M35.5 39.5c3-1.6 7-1.6 9.5 0M54 40c3-1.8 7-1.6 9.5.6\" fill=\"none\" stroke=\"#4A4339\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 49l-2 8h7l-1-4\" fill=\"#E2DACB\" stroke=\"#4A4339\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M47.5 52.5l2 1 2-1\" fill=\"none\" stroke=\"#9A9082\" stroke-width=\"1.3\"/>\n<path d=\"M41 64c5 3 12 3 18-1.5\" fill=\"none\" stroke=\"#4A4339\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><path d=\"M57.5 61.5l3 2\" stroke=\"#4A4339\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<\/svg>", "tegenNaam": "Mythos", "accent": "#9B2D20", "haltes": [{"naam": "Een stad op zeven heuvels", "lessen": ["1.1", "1.2", "1.3"]}, {"naam": "De republiek", "lessen": ["2.1", "2.2", "2.3", "2.4"]}, {"naam": "Rome verovert", "lessen": ["3.1", "3.2", "3.3"]}, {"naam": "Van republiek naar keizerrijk", "lessen": ["4.1", "4.2", "4.3"]}, {"naam": "Romeinen in onze streken", "lessen": ["5.1", "5.2", "5.3", "5.4"]}, {"naam": "Leven in een Romeinse stad", "lessen": ["6.1", "6.2", "6.3", "6.4"]}, {"naam": "Water, baden en spelen", "lessen": ["7.1", "7.2", "7.3"]}, {"naam": "De grens van het rijk", "lessen": ["8.1", "8.2", "8.3"]}, {"naam": "Eindproef", "lessen": ["9.1", "9.2", "9.3"]}], "paden": {"jong": {"label": "Eerste graad", "gids": "Lina", "cert": "Rome-diploma", "beloningen": [{"seal": "Stads&shy;stichter", "titel": "Badge verdiend: Stadsstichter"}, {"seal": "Senator", "titel": "Badge verdiend: Senator"}, {"seal": "Legionair", "titel": "Badge verdiend: Legionair"}, {"seal": "Bron&shy;lezer", "titel": "Badge verdiend: Bronlezer"}, {"seal": "Erfgoed&shy;speurder", "titel": "Badge verdiend: Erfgoedspeurder"}, {"seal": "Muren&shy;lezer", "titel": "Badge verdiend: Murenlezer"}, {"seal": "Bouw&shy;meester", "titel": "Badge verdiend: Bouwmeester"}, {"seal": "Grens&shy;wachter", "titel": "Badge verdiend: Grenswachter"}, {"seal": "Mozaïek&shy;legger", "titel": "Titel verdiend: Mozaïeklegger"}], "portret": "<svg class=\"guide\" viewBox=\"0 0 100 100\" width=\"64\" height=\"64\"  aria-hidden=\"true\"><defs><clipPath id=\"g6c\"><circle cx=\"50\" cy=\"50\" r=\"50\"/><\/clipPath><linearGradient id=\"g6l\" x2=\"1\" y2=\"1\"><stop stop-color=\"white\" stop-opacity=\".36\"/><stop offset=\".5\" stop-color=\"white\" stop-opacity=\".02\"/><stop offset=\"1\" stop-color=\"black\" stop-opacity=\".17\"/><\/linearGradient><filter id=\"g6s\" x=\"-25%\" y=\"-25%\" width=\"150%\" height=\"160%\"><feDropShadow dx=\"1\" dy=\"1.5\" stdDeviation=\".8\" flood-opacity=\".2\"/><\/filter><\/defs><g clip-path=\"url(#g6c)\"><path fill=\"#F2D9C4\" d=\"M0 0h100v100H0z\"/><path fill=\"url(#g6l)\" opacity=\".35\" d=\"M0 0h100v100H0z\"/><g transform=\"rotate(-3 50 74)\" filter=\"url(#g6s)\"><path d=\"M28 47C27 30 37 22 50 22C63 22 73 30 72 47L73 68C68 71 63 69 61 64L39 64C37 69 32 71 27 68Z\" fill=\"#3A2418\"/><rect x=\"44\" y=\"58\" width=\"12\" height=\"18\" rx=\"5\" fill=\"#E2B48C\"/><path d=\"M44 61h12v6q-6 4-12 0Z\" fill=\"#302620\" opacity=\".16\"/><path d=\"M13 104C14 81 30 70 50 70C71 69 87 83 88 104Z\" fill=\"#5E7F3A\"/><path d=\"M13 104C14 81 30 70 50 70C71 69 87 83 88 104Z\" fill=\"url(#g6l)\"/><rect x=\"33\" y=\"73\" width=\"5\" height=\"30\" rx=\"2.5\" fill=\"#8A4B2A\"/><rect x=\"62\" y=\"73\" width=\"5\" height=\"30\" rx=\"2.5\" fill=\"#8A4B2A\"/><rect x=\"40\" y=\"84\" width=\"17\" height=\"14\" rx=\"1.5\" fill=\"#F3E3BC\" stroke=\"#7A5418\" stroke-width=\"1\"/><path d=\"M43 88h11M43 91h8M43 94h10\" stroke=\"#9B2D20\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><g fill=\"#E2B48C\"><circle cx=\"31.5\" cy=\"47\" r=\"4.2\"/><circle cx=\"68.5\" cy=\"47\" r=\"4.2\"/><\/g><path d=\"M29.5 44C29 30 39 25 50 25C62 25 71 32 70.5 46C70 59 60 67 50 67C39 67 30 58 29.5 44Z\" fill=\"#E2B48C\"/><path d=\"M29.5 44C29 30 39 25 50 25C62 25 71 32 70.5 46C70 59 60 67 50 67C39 67 30 58 29.5 44Z\" fill=\"url(#g6l)\"/><path d=\"M38 47q4-6 8 0M54 47q4-6 8 0\" fill=\"none\" stroke=\"#302620\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M38 39q4-3 8 0M54 39q4-3 8 0\" fill=\"none\" stroke=\"#3A2418\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><path d=\"M49 49l-1 4q2 1.5 4-.5\" fill=\"none\" stroke=\"#302620\" stroke-opacity=\".38\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M41 54Q50 58 59 54Q57 64 50 64Q43 64 41 54Z\" fill=\"#302620\"/><path d=\"M44 56q6 2 12 0l-1 3H45Z\" fill=\"#FFF3DE\"/><path d=\"M31 44C30 30 39 24 50 24C61 24 70 30 69 44C66 37 60 33 52 32C46 33 41 34 37 37C34 39 32 41 31 44Z\" fill=\"#3A2418\"/><path d=\"M32 33C40 27 60 27 68 33\" fill=\"none\" stroke=\"#B0372A\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"38.5\" cy=\"53\" r=\"3\" fill=\"#E37A6C\" opacity=\".4\"/><circle cx=\"61.5\" cy=\"53\" r=\"3\" fill=\"#E37A6C\" opacity=\".4\"/><\/g><\/g><\/svg>", "kleur": "#9B2D20"}}, "url": "../spqrlab/", "thema": "Republiek en keizerrijk, de Romeinen in onze streken en Pompeii. Leg het mozaïek van opa.", "paginas": {"jong": "index.html", "tiener": "index.html", "volw": "index.html"}}], "tijdlijn": {"van": -3200, "tot": 500, "stroken": [{"lab": "Kemetlab", "naam": "Egypte", "van": -3100, "tot": -30, "begin": "rond 3100 v.C.: één land onder één farao", "einde": "30 v.C.: Cleopatra sterft, Egypte wordt Romeins"}, {"lab": "Hellaslab", "naam": "De Grieken", "van": -2000, "tot": -146, "begin": "rond 2000 v.C.: paleizen op Kreta, zoals Knossos", "einde": "146 v.C.: de Romeinen veroveren Griekenland"}, {"lab": "SPQR-lab", "naam": "Rome", "van": -753, "tot": 476, "begin": "753 v.C.: Rome gesticht, volgens de overlevering", "einde": "476 n.C.: einde van het West-Romeinse Rijk"}]}};
+/* ===== Lab-hub: gedeelde functies (startpagina en docentenpagina) ===== */
+const PADEN = ['jong', 'tiener', 'volw'];
+const PADNAAM = {jong: '12–14 jaar', tiener: '15–18 jaar', volw: 'Volwassenen'};
+const $ = (s, r = document) => r.querySelector(s);
+const h = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for(const [k, v] of Object.entries(attrs || {})){
+    if(v == null || v === false) continue;
+    if(k === 'html') e.innerHTML = v; else if(k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+  }
+  for(const k of kids.flat()) if(k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+};
+const bewaard = (sleutel, standaard) => { try { const v = JSON.parse(localStorage.getItem(sleutel)); return v == null ? standaard : v; } catch(e){ return standaard; } };
+const bewaar = (sleutel, v) => { try { localStorage.setItem(sleutel, JSON.stringify(v)); return true; } catch(e){ return false; } };
+
+/* Voortgang van één lab en één pad, gelezen uit de opslag van dat lab (zelfde website, dus zelfde opslag). */
+function voortgang(lab, pad){
+  const s = bewaard(lab.sleutel, {}) || {};
+  const klaar = (s.done && s.done[pad]) || {}, score = (s.score && s.score[pad]) || {};
+  const ids = lab.haltes.flatMap(x => x.lessen);
+  let goed = 0, tot = 0;
+  for(const id of ids){ const [a, b] = String(score[id] || '').split('/').map(Number); if(b){ goed += a; tot += b; } }
+  return maakVoortgang(lab, ids.map(id => !!klaar[id]), goed, tot);
+}
+function maakVoortgang(lab, bits, goed, tot){
+  let i = 0;
+  const haltes = lab.haltes.map(x => { const deel = bits.slice(i, i + x.lessen.length); i += x.lessen.length; return {naam: x.naam, n: deel.length, klaar: deel.filter(Boolean).length}; });
+  const gedaan = bits.filter(Boolean).length;
+  return {bits, haltes, gedaan, totaal: bits.length, haltesKlaar: haltes.filter(x => x.n && x.klaar === x.n).length, af: bits.length > 0 && gedaan === bits.length, goed, tot};
+}
+
+/* ---------- voortgangscode ----------
+   Eén regel tekst met: klascode, schuilnaam, pad, datum en per lab welke lessen af zijn en de score.
+   Er zit niets anders in. De code wordt nergens naartoe gestuurd; de leerling geeft ze zelf door. */
+const b64 = {
+  naar: t => btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
+  van: c => new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))
+};
+const som = t => { let x = 7; for(const c of t) x = (x * 31 + c.charCodeAt(0)) % 46656; return x.toString(36).padStart(3, '0'); };
+const bitsNaarHex = bits => { let uit = ''; for(let i = 0; i < bits.length; i += 4) uit += parseInt([0, 1, 2, 3].map(k => bits[i + k] ? 1 : 0).join(''), 2).toString(16); return uit; };
+const hexNaarBits = (hex, n) => { const uit = []; for(const c of hex) uit.push(...parseInt(c, 16).toString(2).padStart(4, '0').split('').map(x => x === '1')); return uit.slice(0, n); };
+
+function maakCode(klas, naam, pad){
+  const labs = {};
+  for(const lab of HUB.labs){ const v = voortgang(lab, pad); labs[lab.sleutel] = [bitsNaarHex(v.bits), v.goed, v.tot]; }
+  const kern = b64.naar(JSON.stringify({k: klas, n: naam, p: pad, d: Math.floor(Date.now() / 86400000), l: labs}));
+  return 'LAB1.' + kern + '.' + som(kern);
+}
+/* Geeft {klas, naam, pad, dag, labs:{sleutel: voortgang}} of gooit een fout met een leesbare boodschap. */
+function leesCode(code){
+  const m = String(code).trim().match(/^LAB1\.([A-Za-z0-9_-]+)\.([0-9a-z]{3})$/);
+  if(!m) throw new Error('Dit is geen voortgangscode. Een code begint met LAB1.');
+  if(som(m[1]) !== m[2]) throw new Error('De code is onvolledig of er zit een tikfout in. Kopieer ze opnieuw.');
+  let d; try { d = JSON.parse(b64.van(m[1])); } catch(e){ throw new Error('De code kan niet gelezen worden.'); }
+  if(!PADEN.includes(d.p)) throw new Error('De code bevat een onbekend pad.');
+  const labs = {};
+  for(const lab of HUB.labs){
+    const r = (d.l || {})[lab.sleutel]; if(!r) continue;
+    const n = lab.haltes.reduce((s, x) => s + x.lessen.length, 0);
+    labs[lab.sleutel] = maakVoortgang(lab, hexNaarBits(String(r[0]), n), +r[1] || 0, +r[2] || 0);
+  }
+  return {klas: String(d.k || '').slice(0, 20), naam: String(d.n || '').slice(0, 30), pad: d.p, dag: +d.d || 0, labs};
+}
+const datum = dag => new Date(dag * 86400000).toLocaleDateString('nl-BE', {day: 'numeric', month: 'short'});
+const schoon = t => String(t).replace(/[<>]/g, '').trim();
+
+
+/* ===== Startpagina geschiedenislabs (Lab-fabriek, 29 nov 2026) =====
+   De labs van de reeks hebben één pad (jong, "Eerste graad"): geen padkeuze, geen klasblok. Bovenaan een tijdlijn. */
+const PAD = 'jong';
+const merk = () => h('a', {class: 'merk', href: './'}, h('i', null, HUB.labs.map(l => h('b', {style: `background:${l.accent}`}))), HUB.naam);
+const jaar = j => j < 0 ? `${-j} v.C.` : `${j} n.C.`;
+
+function tijdlijn(){
+  const T = HUB.tijdlijn, span = T.tot - T.van, x = j => (100 * (j - T.van) / span);
+  const labVan = naam => HUB.labs.find(l => l.naam === naam) || {};
+  const stroken = T.stroken.map(s => { const lab = labVan(s.lab);
+    return h('div', {class: 'tl-strook'}, h('a', {href: lab.url || '#', style: `--la:${lab.accent};left:${x(s.van).toFixed(2)}%;width:${(x(s.tot) - x(s.van)).toFixed(2)}%`,
+      title: `${s.naam}: ${jaar(s.van)} tot ${jaar(s.tot)}`, 'aria-label': `${s.naam}, van ${jaar(s.van)} tot ${jaar(s.tot)}: open ${s.lab}`}, s.naam)); });
+  const as = h('div', {class: 'tl-as', 'aria-hidden': 'true'}, [-3000, -2000, -1000, 1].map(j =>
+    h('span', {class: j === 1 ? 'chr' : j === -2000 ? 'mid' : '', style: `left:${x(j).toFixed(2)}%`}, j === 1 ? 'Christus' : jaar(j))));
+  const lijst = h('ol', {class: 'tl-lijst'}, T.stroken.map(s => { const lab = labVan(s.lab);
+    return h('li', {style: `--la:${lab.accent}`}, h('i', {'aria-hidden': 'true'}), h('div', null, h('b', null, `${s.naam} · ${s.lab}`), h('span', null, s.begin), h('br'), h('span', null, s.einde))); }));
+  return h('section', {class: 'tl', 'aria-label': 'Tijdlijn'}, h('h2', null, 'Drie culturen op één tijdlijn'),
+    h('p', {class: 'klein'}, 'De culturen bestonden een tijd naast elkaar. Tik op een strook om het lab te openen.'),
+    h('div', {class: 'tl-band'}, stroken, as), lijst);
+}
+
+function labKaart(lab, pad){
+  const v = voortgang(lab, pad), P = lab.paden[pad];
+  const pct = v.totaal ? Math.round(100 * v.gedaan / v.totaal) : 0;
+  const tekst = v.af ? 'Opnieuw bekijken' : v.gedaan ? 'Ga verder' : 'Start';
+  return h('article', {class: 'lab', style: `--la:${lab.accent}`},
+    h('div', {class: 'kop'}, h('span', {class: 'logo', html: lab.logo}), h('h3', null, lab.naam),
+      lab.tegenspeler ? h('span', {class: 'tegen', html: lab.tegenspeler, title: lab.tegenNaam}) : null),
+    h('p', {class: 'thema'}, lab.thema || lab.slogan),
+    h('div', {class: 'gids'}, h('span', {html: P.portret}), h('div', null, h('b', null, 'Met ' + P.gids), h('span', {class: 'klein'}, P.label || PADNAAM[pad]))),
+    h('div', {class: 'balk', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': v.totaal, 'aria-valuenow': v.gedaan, 'aria-label': `Voortgang in ${lab.naam}`}, h('i', {style: `width:${pct}%`})),
+    h('div', {class: 'stand'}, h('span', null, `${v.gedaan} van ${v.totaal} lessen`), h('span', null, `${v.haltesKlaar} van ${v.haltes.length} haltes`)),
+    h('ol', {class: 'haltes', 'aria-label': 'Haltes'}, v.haltes.map((x, i) =>
+      h('li', {class: x.n && x.klaar === x.n ? 'af' : x.klaar ? 'bezig' : '', title: `Halte ${i + 1}: ${x.naam} (${x.klaar}/${x.n})`}, x.n && x.klaar === x.n ? '✓' : i + 1))),
+    v.af ? h('div', {class: 'bewijs'}, '★ ', P.cert + ' behaald') : null,
+    h('a', {class: 'knop', href: lab.url + lab.paginas[pad]}, tekst, ' →'));
+}
+
+function paspoort(pad){
+  const max = Math.max(...HUB.labs.map(l => l.haltes.length));
+  return h('div', {class: 'paspoort'}, h('table', null,
+    h('thead', null, h('tr', null, h('th', null, 'Lab'), Array.from({length: max}, (_, i) => h('th', {style: 'text-align:center'}, 'Halte ' + (i + 1))))),
+    h('tbody', null, HUB.labs.map(lab => { const v = voortgang(lab, pad), bel = lab.paden[pad].beloningen;
+      return h('tr', null, h('th', {scope: 'row'}, lab.naam), Array.from({length: max}, (_, i) => { const x = v.haltes[i]; if(!x) return h('td');
+        const af = x.n && x.klaar === x.n, seal = (bel[i] && bel[i].seal) || String(i + 1);
+        return h('td', null, h('span', {class: 'zegel' + (af ? ' af' : ''), title: `${x.naam}: ${af ? (bel[i] && bel[i].titel) || 'afgewerkt' : x.klaar + ' van ' + x.n + ' lessen'}`, html: af ? seal : '&nbsp;'})); })); }))));
+}
+
+function toon(){
+  const app = $('#app'), pad = PAD;
+  const koppen = h('div', {class: 'koppen', 'aria-hidden': 'true'}, HUB.labs.map(l => h('span', {html: l.paden[pad].portret})));
+  const alle = HUB.labs.map(l => voortgang(l, pad));
+  const lessen = alle.reduce((s, v) => s + v.gedaan, 0), tot = alle.reduce((s, v) => s + v.totaal, 0), zegels = alle.reduce((s, v) => s + v.haltesKlaar, 0);
+  app.replaceChildren(
+    h('header', {class: 'top'}, merk()),
+    h('section', {class: 'hero'}, koppen, h('h1', null, HUB.slogan), h('p', null, HUB.intro)),
+    tijdlijn(),
+    h('div', {class: 'cijfers'}, [[`${lessen}/${tot}`, 'lessen gedaan'], [zegels, zegels === 1 ? 'zegel verdiend' : 'zegels verdiend'], [`${alle.filter(v => v.af).length}/${alle.length}`, 'labs uitgespeeld']]
+      .map(([a, b]) => h('div', {class: 'cijfer'}, h('b', null, String(a)), h('span', null, b)))),
+    h('section', {'aria-label': 'De labs'}, h('div', {class: 'labs'}, HUB.labs.map(l => labKaart(l, pad)))),
+    h('h2', null, 'Jouw paspoort'), h('p', {class: 'sub'}, 'Elke halte die je helemaal afwerkt, levert een zegel op.'), paspoort(pad),
+    h('h2', null, 'Zo werkt het'),
+    h('ol', {class: 'uitleg'},
+      h('li', null, h('b', null, 'Kies een lab'), 'Begin waar je wil. Elk lab heeft een eigen gids en 9 haltes op echte plaatsen.'),
+      h('li', null, h('b', null, 'Speur met bronnen'), 'Elke les duurt 12 à 15 minuten en verbetert zichzelf. Pas op voor Mythos: hij vertelt graag verhalen die niet kloppen.'),
+      h('li', null, h('b', null, 'Verzamel zegels'), 'Een afgewerkte halte geeft een zegel. Na de eindtoets van een lab krijg je je diploma.')),
+    h('footer', null, 'Je voortgang wordt alleen op dit toestel bewaard, in deze browser. Er is geen account en er wordt niets doorgestuurd. Je hoeft niets te installeren en geen AI te gebruiken.'));
+}
+/* terug uit een lab: alleen opnieuw tekenen als de voortgang veranderd is */
+let afdruk = null;
+function ververs(){
+  let nu = ''; try { nu = HUB.labs.map(l => localStorage.getItem(l.sleutel)).join('|'); } catch(e){}
+  if(nu !== afdruk){ afdruk = nu; toon(); }
+}
+ververs();
+window.addEventListener('pageshow', ververs);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) ververs(); });
+</script>
