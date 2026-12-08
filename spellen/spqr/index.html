@@ -958,7 +958,8 @@ let verb='loop',sel=null,hover=null,busy=false,pend=null,frame=0,walkT=0,bg=null
 const P={x:S.px,y:S.py,tx:null,ty:null,face:1};
 function room(){return ROOMS[S.room]}
 function redraw(){bg=null}
-function hsList(){const r=room();const l=r.hs.filter(h=>!h.show||h.show());(r.npcs||[]).forEach(([k,x,y,f,wx,wy])=>{const q=sc(y);l.push({id:k,n:PEO[k].n,r:[x-11*q,y-60*q,22*q,60*q],w:wx!=null?[wx,wy]:f?[x-22,y]:[x,r.walk.y1+2],npc:k,praat:()=>talk(k),kijk:()=>KIJK[k]||'Dat is '+PEO[k].n+'.',use:NPCUSE[k]})});return l}
+function npcW(x,y,wx,wy,f,r){let w=wx!=null?[wx,wy]:f?[x-22,y]:[x,r.walk.y1+2];if(Math.abs(w[1]-y)<12&&Math.abs(w[0]-x)<28){const s=w[0]<x?-1:1,xl=typeof r.walk.xl==='function'?r.walk.xl(w[1]):4,xr=typeof r.walk.xr==='function'?r.walk.xr(w[1]):316;let nx=x+s*28;if(nx<xl+4||nx>xr-4)nx=x-s*28;w=[nx,w[1]]}return w}
+function hsList(){const r=room();const l=r.hs.filter(h=>!h.show||h.show());(r.npcs||[]).forEach(([k,x,y,f,wx,wy])=>{const q=sc(y);l.push({id:k,n:PEO[k].n,r:[x-11*q,y-60*q,22*q,60*q],w:npcW(x,y,wx,wy,f,r),npc:k,praat:()=>talk(k),kijk:()=>KIJK[k]||'Dat is '+PEO[k].n+'.',use:NPCUSE[k]})});return l}
 function hit(x,y){const l=hsList();for(let i=l.length-1;i>=0;i--){const[a,b,w,h]=l[i].r;if(x>=a&&x<a+w&&y>=b&&y<b+h)return l[i]}return null}
 function render(t){const r=room();if(!bg||bgRoom!==S.room){bg=document.createElement('canvas');bg.width=W;bg.height=H;r.draw(bg.getContext('2d'));bgRoom=S.room;fgC=r.fgPaint?r.fgPaint():null}
  X.drawImage(bg,0,0);if(r.anim)r.anim(X,t);if(AMB[S.room])AMB[S.room](X,t);const tk=k=>!!(cur&&cur.who===k&&(t/150|0)%2===0),list=[];
@@ -975,7 +976,7 @@ function go(rm,x,y){const e=ENTRY[rm]||{},p=e[S.room]||e._||[x,y];if(S.room!==rm
 let Q=[],cur=null,tmr=null;
 function say(t,who='me'){return new Promise(res=>{Q.push({t,who,res});if(!cur)nextLine()})}
 function nextLine(){cur=Q.shift()||null;if(!cur){SP.hidden=true;return}SP.hidden=false;SP.style.color=COL[cur.who]||'#fff';SP.textContent=(cur.who!=='me'&&PEO[cur.who]?PEO[cur.who].n.split(' ')[0]+': ':cur.who==='hilde'?'Hilde: ':'')+cur.t;placeSpeech(cur.who);clearTimeout(tmr);tmr=setTimeout(endLine,Math.max(1700,cur.t.length*62))}
-function placeSpeech(w){let x=160,y=40;const sp=room().spk&&room().spk[w];if(sp){x=sp[0];y=sp[1]}else if(w==='me'){x=P.x;y=P.y-64*sc(P.y)}else{const n=(room().npcs||[]).find(q=>q[0]===w);if(n){x=n[1];y=n[2]-62*sc(n[2])}}SP.style.left=Math.max(20,Math.min(80,x/W*100))+'%';const sh2=SP.parentNode.clientHeight||1;SP.style.top=Math.max(SP.offsetHeight+4,Math.max(24,y/H*100)*sh2/100)+'px'}
+function placeSpeech(w){let x=160,y=40;const sp=room().spk&&room().spk[w];if(sp){x=sp[0];y=sp[1]}else if(w==='me'){x=P.x;y=P.y-64*sc(P.y)}else{const n=(room().npcs||[]).find(q=>q[0]===w);if(n){x=n[1];y=n[2]-62*sc(n[2])}}{const st=SP.parentNode.clientWidth||1,bw=SP.offsetWidth,pr=(w!=='me'&&PEO[w])?st*.015+Math.min(st*.14,112)+16:8;let lx=x/W*st;lx=Math.max(pr+bw/2,Math.min(st-8-bw/2,lx));if(pr+bw>st-8)lx=(pr+st-8)/2;SP.style.left=lx+'px'}const sh2=SP.parentNode.clientHeight||1;SP.style.top=Math.max(SP.offsetHeight+4,Math.max(24,y/H*100)*sh2/100)+'px'}
 function endLine(){clearTimeout(tmr);const c=cur;cur=null;if(c)c.res();nextLine()}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,2600)}
 
